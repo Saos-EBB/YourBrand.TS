@@ -6,12 +6,13 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { User } from './entities/user.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
+import { Profile } from '../profile/entities/profile.entity';
 import { MailModule } from '../../../common/mail/mail.module';
 import { JwtGuard } from '../../../common/guards/jwt.guard';
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([User, RefreshToken]),
+        TypeOrmModule.forFeature([User, RefreshToken, Profile]),
         JwtModule.registerAsync({
             imports: [ConfigModule],
             useFactory: (configService: ConfigService) => ({
