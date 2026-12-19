@@ -19,15 +19,14 @@ open an issue or contact me via GitHub and I'll take them out.
 A real deployment would replace all of this with licensed or user-uploaded
 content.
 
+## Not included
+
+Film audio (*American Psycho*, *A Clockwork Orange*, *Reservoir Dogs*, *Trainspotting*), the song "Where Is My Mind?" and the demo profile pictures (`backend/demoPfp/`) are no longer part of this repository. How to add your own files: see "Demo media" in the [README](README.md#demo-media-not-included).
+
 ## Music and sound effects
 
 | Path | What it is (by file name) | Rights |
 |---|---|---|
-| `frontend/public/sounds/american-psycho.mp3` | audio from the film *American Psycho* | third party, film rights holders |
-| `frontend/public/sounds/clockwork-orange.mp3` | audio from the film *A Clockwork Orange* | third party, film rights holders |
-| `frontend/public/sounds/reservoir-dogs.mp3` | audio from the film *Reservoir Dogs* | third party, film rights holders |
-| `frontend/public/sounds/trainspotting.mp3` | audio from the film *Trainspotting* | third party, film rights holders |
-| `frontend/public/sounds/where_is_my_mind.mp3`, `frontend/media/fight_club_45. Where Is My Mind (The Pixies).mp3` | "Where Is My Mind?" by Pixies | third party, music rights holders |
 | `frontend/public/sounds/workwork.mp3`, `backend/demoAudio/workwork.mp3` | "Work work" peon voice line, *Warcraft III* | © Blizzard Entertainment |
 | `backend/demoAudio/rihanna-work-warcraft-3-peon-remix-online-audio-converter.mp3` | fan remix of Rihanna's "Work" with *Warcraft III* voice lines | third party (Rihanna/labels, Blizzard, remix author) |
 | `backend/demoAudio/power.mp3` | audio clip, source not documented | treated as third party |
@@ -39,7 +38,6 @@ content.
 
 | Path | What it is | Rights |
 |---|---|---|
-| `backend/demoPfp/*` (45 files) | profile pictures of the demo users: photos of real people and celebrities, memes, manga/anime artwork (e.g. *Berserk*, *One Piece*) | third party: the people shown and the photographers/artists/publishers |
 | `frontend/yellow-flower-5351712_640.webp` | flower photo (file name in Pixabay format) | rights stay with the photographer |
 | `frontend/public/images/social-whatsapp.png`, `social-instagram.png` | WhatsApp / Instagram logos (link icons) | trademarks of Meta Platforms, Inc. |
 | `frontend/public/images/raygun.png`, `laser_gun.png`, `social-mail.png`, `social-phone.png` | icons | CC0 |

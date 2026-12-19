@@ -1,198 +1,81 @@
-# YourBrand — White-Label Community Platform
+🇬🇧 English · [🇩🇪 Deutsch](README.de.md)
 
-> A modular, white-label SaaS community platform — full-stack, real-time, GDPR-compliant, and payment-ready.
+# YourBrand
 
-![Status](https://img.shields.io/badge/status-in_development-orange)
-![Backend](https://img.shields.io/badge/backend-NestJS-red)
-![Frontend](https://img.shields.io/badge/frontend-Next.js-black)
-![Database](https://img.shields.io/badge/database-PostgreSQL_+_PostGIS-blue)
+A white-label community platform built from scratch (NestJS + Next.js): real-time chat, moderation, subscriptions, and a separate silo stack per tenant, configured by one JSON file.
 
-🔗 **[Live Demo (coming soon)](#)** · **[B2B Showcase Page](#)**
+The final project of my Junior Full-Stack Developer certification. Public so it can be read; not licensed for reuse (see License).
 
----
+## The short version
 
-## About
+- **Why:** Off-the-shelf community software gives you either a blog with plugins or a closed SaaS. I wanted to know what it takes to build the whole thing end to end: real-time, payments, moderation, data protection, and re-skinning it per client without forking the code.
+- **What I built:** A monorepo with a NestJS API + WebSocket gateway + BullMQ worker, a Next.js 16 frontend, PostgreSQL/PostGIS, Redis and S3-compatible storage. One codebase runs as several branded tenants, each with its own database, bucket, Redis namespace, JWT secret and feature set. An operator console manages them.
+- **The hard part:** Making it hold up under load. On a single laptop the stack first failed at about 8,000 concurrent users. I measured instead of guessing: a k6 load generator against a replicated stack behind nginx, one commit per change. The decisive fix was in the load balancer (sockets balanced by `least_conn` instead of IP hash, bigger worker connection limits); the larger share of the saved load came from removing client polling (health check every 30 s, profile heartbeat every 2 min). Result: 22,500 concurrent users passed (API p95 147 ms), 25,000 failed. Along the way the test also exposed a real bug: chat events were silently dropped 15 minutes after login because the token was re-checked on every event. Details and the limits of the measurement: [`docs/perf/2026-12-01-lasttest-gleichzeitige-user.md`](docs/perf/2026-12-01-lasttest-gleichzeitige-user.md) (German).
+- **Next:** Separate which fixes mattered how much (client polls vs. server config), run the generator on a second machine, and get the legal texts reviewed. Open items are tracked in [`docs/findings.md`](docs/findings.md).
 
-The final project of my Junior Full-Stack Developer certification — a production-grade, white-label community platform shipped in three modular tiers (Core, Connect, Premium) and re-skinnable per client.
+Built with Claude Code as a helper. I decide, review and test.
 
-### Motivation
+## Features
 
-Built to prove that a developer trained primarily in classical software engineering can ship a modern full-stack web platform end-to-end — real-time, payment-ready, GDPR-compliant, and accessible by design.
+- **Multi-tenancy (silo model):** one image, config-driven. A tenant is a folder with `tenant.json` (branding, colours, modules, tier). A new tenant is one config plus one command. The decision against shared-DB/row-level-security is documented in [`docs/multitenant.md`](docs/multitenant.md).
+- **Real-time chat:** Socket.IO with Redis adapter, works across several backend instances.
+- **Auth and data protection:** JWT with HttpOnly refresh tokens, bcrypt, AES-256 encrypted personal data, salted email hashing, GDPR export, GDPR-oriented consent handling.
+- **Safeguard moderation:** flag lists plus a local classifier rate reports on a 0-5 scale; a moderator decides. It does not read chats without cause. Includes statements of reasons and appeals in the style of the EU Digital Services Act. See [`docs/safeguard.md`](docs/safeguard.md).
+- **Payments:** Stripe subscriptions and webhooks; optional shop module (food, merch, licence keys) where Stripe only reserves and suspicious orders are held for a human.
+- **Discovery:** PostGIS-based matching and a local notice board.
+- **Operator console and analytics:** tenant overview, `tenant.json` editor with validation, colour tokens with WCAG contrast check, and live analytics (KPIs, funnel, weekday x hour heatmap).
+- **Engagement layer ("dark mode" tenants):** public battles, a coin economy, leaderboard.
+- **Tiers:** Core / Connect / Premium enable modules per tenant.
+- **Quality:** 73 test files (Jest), ESLint, a TypeORM query check script, security updates tracked via commits referencing GHSA advisories.
 
----
+The shop module and the load-test stack (`docker-compose.loadtest.yml`) stay in this repository as they were. Both are developed further in separate repositories.
 
-## What's Inside
+## Tech stack
 
-The platform comes in two configurations sharing the same backbone:
+TypeScript, NestJS 12, TypeORM, BullMQ, Socket.IO, Next.js 16, React, Tailwind, PostgreSQL 16 + PostGIS, Redis, S3-compatible storage (RustFS), Stripe, Docker Compose, nginx, k6, Playwright (showcase screenshots).
 
-**Light Mode** — the regulated community side
-GDPR-compliant infrastructure (AES-256, pseudonymization, Art. 15 export), accessibility by design (WCAG-oriented), real-time chat, Stripe subscriptions, full moderation suite, PostGIS-based discovery, vulnerable user protection.
+## Quick start
 
-**Dark Mode** — the engagement & monetization layer
-Live public "beef" battle system (15min–48h), coin economy with Stripe coin packages, weighted lottery payouts, hidden zone access (rotating film passwords), highscore leaderboard, exile mechanic with auto-resolution. Hidden Zone also exposes a live CSS theme editor (Colors panel) directly in the sidebar.
-
-**Shop** — optional module per tenant
-Food (pickup/delivery), merch, license keys and unlock codes. Stripe only reserves the payment; the system approves clean orders and holds suspicious ones for a human. Invoices and credit notes are generated automatically. Details: [`backend/docs/shop.md`](backend/docs/shop.md).
-
-### License Tiers
-
-| Tier | Light Mode | Dark Mode |
-|---|---|---|
-| **Core** | Auth, profile, chat, moderation, Stripe | Beef battles, voting, exile |
-| **Connect** | + push, groups, caretakers, orgs | + coin economy, badges, rewards |
-| **Premium** | + video chat, matching, ratings | + distribution engine, hidden zone, analytics |
-
----
-
-## Tech Stack
-
-- **Backend** — NestJS, TypeORM, EventEmitter2, BullMQ worker process
-- **Frontend** — Next.js 16, React, Tailwind
-- **Database** — PostgreSQL 16 + PostGIS 3.4
-- **Cache & queues** — Redis (rate limits, caches, BullMQ)
-- **Object storage** — S3-compatible, RustFS locally
-- **Multi-tenant** — silo model: one stack, database, bucket and Redis prefix per tenant
-- **Real-time** — Socket.io WebSockets (Redis adapter, works across several instances)
-- **Payments** — Stripe (subscriptions + webhooks)
-- **Security** — AES-256-CBC, bcrypt, JWT + HttpOnly refresh tokens, SHA-256+salt email hashing
-- **Deployment** — Docker Compose (local, self-hosted)
-
----
-
-## Repository Structure
-
-Monorepo combining frontend and backend in subfolders, with the full commit history of both preserved.
-
-```
-.
-├── frontend/   # Next.js application
-├── backend/    # NestJS API + WebSocket gateway (+ tenant console in src/console/)
-├── tenants/    # one tenant.json (+ logo/favicon) per branded tenant
-├── demo        # demo CLI (see docs/demo-cli.txt)
-├── scripts/    # tenant.sh / shop_demo.sh / shop_test.sh
-├── showcase/   # Playwright screenshots + videos of every tenant
-└── docs/       # design notes, findings, handoffs
-```
-
-For environment variables and architecture details, see:
-- [`frontend/README.md`](./frontend/README.md)
-- [`backend/README.md`](./backend/README.md)
-- [`tenants/README.md`](./tenants/README.md) (German)
-
----
-
-## Running Locally
-
-### One-command demo (YourBrand + every tenant)
+Requires Docker Compose; for the tenant console also Node and `npm ci` in `backend/`.
 
 ```bash
-./demo -up            # generates .env/backend/.env/frontend/.env (first run only), then
-                      # starts the shared infra + YourBrand (default) + all four tenants
-                      # + the tenant console on http://localhost:3099, then waits until
-                      # every backend answers
-./demo -up -kiez      # only kiez (+ shared infra); any tenants/ folder is a flag
-./demo -ls            # what is running, with URLs
-./demo -down          # stop everything incl. the console, data stays in Postgres/RustFS
+./demo -up        # generates .env files with random secrets on first run,
+                  # starts shared infra + default tenant + all demo tenants + console (http://localhost:3099)
+./demo -ls        # what is running, with URLs
+./demo -down      # stop everything, data stays
 ```
 
-First run generates `.env`, `backend/.env` and `frontend/.env` with real random secrets
-(`JWT_SECRET`, `EMAIL_SALT`, `APP_ENCRYPTION_KEY`, DB/RustFS/pgAdmin credentials) — no manual
-editing needed to get a working demo. Stripe/Resend keys stay as inert placeholders (the seeds
-never call those APIs). Re-running `-up` is idempotent — existing env files are
-left alone. All flags and rules (targets, what `-down -<target>` leaves running, ports) are in
-[`docs/demo-cli.txt`](docs/demo-cli.txt), which `./demo` also prints as its help. Tenants go
-through `scripts/tenant.sh` internally. The console runs on the host, not in a
-container, and needs `npm ci` in `backend/` once; without it `-up` skips the console with a hint.
-
-### Just YourBrand (default), by hand
+Just the default tenant, by hand:
 
 ```bash
-cp .env.example .env               # DB/pgAdmin/JWT values used by docker-compose.yml
-cp backend/.env.example backend/.env       # fill in Stripe/Resend/encryption/CORS values
+cp .env.example .env
+cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env
-
 docker compose up --build
 ```
 
-Starts Postgres+PostGIS (`XXX_db`, port 5432), Redis, RustFS (S3, `127.0.0.1:9000`, plus a one-shot bucket init), pgAdmin (`127.0.0.1:5050`), the NestJS API (`XXX_backend`, port 3000), the background worker (`XXX_worker`) and the Next.js app (`XXX_frontend`, port 3001). The app containers run in dev mode with hot-reload via bind mounts, so source changes on the host are picked up immediately.
+Demo login (seeded demo data): `owner@demo.example.com` / `Demo1234!`. Stripe and mail keys stay inert placeholders; the seeds never call those APIs. All flags: [`docs/demo-cli.txt`](docs/demo-cli.txt). Multiple tenants: `scripts/tenant.sh up all`.
 
-`.env` (root) and `backend/.env` both define `DB_NAME`/`DB_USER`/`DB_PASSWORD`/`JWT_SECRET` — keep them in sync, the root copy is what `docker-compose.yml` substitutes into the Postgres/pgAdmin/backend service definitions.
+## Demo media (not included)
 
-On a fresh volume the DB image applies the schema (`backend/migrations/001_baseline.sql` + the numbered migrations after it) by itself. On every backend start the demo is reset to its curated state and seeded: 45 demo users, owner login `owner@demo.example.com` / `Demo1234!`.
+Film audio and the demo profile pictures are not part of this repository. The app runs without them. To use your own files:
 
-### Multiple tenants, by hand
+- **Hidden-zone audio:** put MP3 files into `frontend/public/sounds/` with the file names used in [`frontend/components/HiddenEntryOverlay.tsx`](frontend/components/HiddenEntryOverlay.tsx). Without them the overlay stays silent.
+- **Demo profile pictures:** put images into `backend/demoPfp/` with the file names from `photo_file` in [`backend/src/database/seeds/demo-users.yaml`](backend/src/database/seeds/demo-users.yaml). The seed reads them from `$DEMO_MEDIA_PATH/demoPfp/` and skips missing files with a warning.
 
-The same codebase runs as several branded tenants side by side — each with its own database, bucket, Redis namespace, JWT secret and feature set, on the shared Postgres/Redis/RustFS from `docker-compose.yml`:
+The remaining demo sounds and their sources are listed in [`ASSETS.md`](ASSETS.md).
 
-```bash
-scripts/tenant.sh up all     # shared infra + every tenant in tenants/ (except default)
-scripts/tenant.sh ls         # tenants with their URLs
-scripts/tenant.sh smoke all  # check every running tenant from the outside
-scripts/tenant.sh down kiez  # stop one tenant, data stays
+## Project structure
+
+```
+frontend/   Next.js app
+backend/    NestJS API, WebSocket gateway, worker, tenant console (src/console/)
+tenants/    one tenant.json (+ logo/favicon) per tenant
+scripts/    tenant.sh and helper scripts
+showcase/   Playwright screenshots/videos per tenant
+docs/       design notes, load-test report, safeguard, findings
 ```
 
-Tenant configs live in [`tenants/`](./tenants/README.md); the design is in [`docs/multitenant.md`](./docs/multitenant.md).
+## License
 
-Every tenant has its own favicon. To make the demo stats look like real usage, each tenant's seed data is spread
-over a simulated lifetime (`seedAgeDays` in `tenant.json`): YourBrand has been "live" for about four
-months, KiezConnect for two days. Sign-ups, messages, coins and payments get timestamps inside that
-window, never before the user signed up.
-
----
-
-## Tenant Console & Analytics
-
-A small operator console (`backend/src/console/`, http://localhost:3099) manages all tenants in one
-place: overview with status, a `tenant.json` editor with validation and auto-commit, color tokens with
-live preview and WCAG contrast check, logo upload with generated favicon, and tenant restart.
-
-Both the console and the owner dashboard in the app (`/dashboard`) show analytics read live from
-each tenant's database. They cover the last 7, 30 or 90 days:
-
-- KPI tiles with sparklines and the change against the previous period
-- Member growth, activity by type, sign-ups and revenue
-- A conversion funnel: registered → verified → photo → contact → conversation → premium
-- A heatmap by weekday × hour
-- The subscription mix, top interests and top cities
-
-Every chart can also be switched to a table. The console overview also compares all tenants side by side.
-Details: [`docs/console-uebergabe.md`](./docs/console-uebergabe.md).
-
----
-
-## Load Testing & Dashboard
-
-A second, fully isolated stack (`docker-compose.loadtest.yml`, own DB/Redis/RustFS/network, an nginx load balancer in front of several backend replicas plus separate instances for heavy routes) exists purely to stress-test the API — three modes (login-capacity ramp, mixed endpoint load, single-endpoint rate ramp for isolating a specific bottleneck), driven from a small live web dashboard with no dependencies of its own. Built to answer "how much can this actually take" with real numbers rather than guesses — see [`backend/README.md`'s Load Testing section](backend/README.md#load-testing) for how to run it.
-
----
-
-## Status
-
-Active development. Core feature set is functional; currently in final integration and QA phase.
-
----
-
-## Demo Media & License
-
-**This repo is "All rights reserved"** — the code is public to be read (e.g. by recruiters), not to be reused. See [`LICENSE`](LICENSE).
-
-> ⚠️ **Demo data, music, sounds and profile pictures are not mine.** They're only included so the demo feels real — used privately and as part of my job applications, to show *what the platform could be*. They are not covered by the license and must not be reused; all rights stay with their owners. Full list of the files: **[`ASSETS.md`](ASSETS.md)** (film audio and songs in `frontend/public/sounds/`, meme sounds in `frontend/public/ban-audio/` and `frontend/media/`, demo profile audio in `backend/demoAudio/`, demo profile pictures in `backend/demoPfp/`, logos in `frontend/public/images/`).
-
----
-
-## Attribution
-
-- **GeoNames Geographical Database** von [GeoNames](https://www.geonames.org/) ist lizenziert unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-  - Quelle: https://www.geonames.org/
-  - Änderungen: auf Europa erweitert, Spalten angepasst
-  - Datei im Projekt: [`backend/src/database/seeds/cities.csv`](backend/src/database/seeds/cities.csv)
-
----
-
-## About the Developer
-
-Built by **Saos-EBB** (SaoS) — Junior Full-Stack Developer.
-
-Background in classical software development, around six months into web full-stack with TypeScript, NestJS, and Next.js.
-
-📫 Contact via the [B2B Showcase Page](#) or GitHub.
+All rights reserved. The code is public so it can be read and reviewed; no permission is granted to use, copy, modify or distribute it. See [`LICENSE`](LICENSE). Third-party demo media is not covered by this license; see [`ASSETS.md`](ASSETS.md). City data: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extended to Europe, columns adjusted; file: `backend/src/database/seeds/cities.csv`).
