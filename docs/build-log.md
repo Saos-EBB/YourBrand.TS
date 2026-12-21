@@ -1,5 +1,9 @@
 # Build-Log
 
+## 2026-12-21 — chore(backend): package name undefinedByChoice
+**Was:** Der Platzhalter `XXX` im Backend-Paketnamen heißt jetzt `undefinedByChoice` (package.json + die zwei Namensfelder im Lockfile). `npm ls` und `nest build` laufen.
+**Nicht gebaut:** Lockfile nicht neu erzeugt (npm hätte nebenbei 341 Zeilen umgebaut).
+
 ## 2026-12-21 — docs(readme): replace Why with own statement
 **Was:** Die Why-Zeile in README.md und README.de.md ist jetzt Saos' eigene Aussage in Ich-Form statt des Entwurfstexts.
 **Nicht gebaut:** Keine weiteren README-Änderungen, Why nicht erweitert.
