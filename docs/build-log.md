@@ -1,5 +1,9 @@
 # Build-Log
 
+## 2026-12-21 — chore(frontend): drop unused Instagram icon
+**Was:** `social-instagram.png` wurde nach dem Entfernen des Links nirgends mehr benutzt. Datei raus, Eintrag in ASSETS.md angepasst.
+**Nicht gebaut:** Historie unverändert, B2B-Env-Eintrag bleibt.
+
 ## 2026-12-21 — chore(backend): package name undefinedByChoice
 **Was:** Der Platzhalter `XXX` im Backend-Paketnamen heißt jetzt `undefinedByChoice` (package.json + die zwei Namensfelder im Lockfile). `npm ls` und `nest build` laufen.
 **Nicht gebaut:** Lockfile nicht neu erzeugt (npm hätte nebenbei 341 Zeilen umgebaut).

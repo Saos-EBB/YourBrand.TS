@@ -34,7 +34,7 @@ Film audio (*American Psycho*, *A Clockwork Orange*, *Reservoir Dogs*, *Trainspo
 | Path | What it is | Rights |
 |---|---|---|
 | `frontend/yellow-flower-5351712_640.webp` | flower photo (file name in Pixabay format) | rights stay with the photographer |
-| `frontend/public/images/social-whatsapp.png`, `social-instagram.png` | WhatsApp / Instagram logos (link icons) | trademarks of Meta Platforms, Inc. |
+| `frontend/public/images/social-whatsapp.png` | WhatsApp logo (link icon) | trademarks of Meta Platforms, Inc. |
 | `frontend/public/images/raygun.png`, `laser_gun.png`, `social-mail.png`, `social-phone.png` | icons | CC0 |
 
 ## Data
