@@ -58,10 +58,13 @@ Demo login (seeded demo data): `owner@demo.example.com` / `Demo1234!`. Stripe an
 
 ## Demo media (not included)
 
-Film audio and the demo profile pictures are not part of this repository. The app runs without them. To use your own files:
+Film audio, the demo profile pictures and audio, the ban-screen sounds and the admin notification sound are not part of this repository. The app runs without them. To use your own files:
 
 - **Hidden-zone audio:** put MP3 files into `frontend/public/sounds/` with the file names used in [`frontend/components/HiddenEntryOverlay.tsx`](frontend/components/HiddenEntryOverlay.tsx). Without them the overlay stays silent.
 - **Demo profile pictures:** put images into `backend/demoPfp/` with the file names from `photo_file` in [`backend/src/database/seeds/demo-users.yaml`](backend/src/database/seeds/demo-users.yaml). The seed reads them from `$DEMO_MEDIA_PATH/demoPfp/` and skips missing files with a warning.
+- **Demo profile audio:** put files into `backend/demoAudio/` with the file names from `audio_file` in the same YAML. Missing files are skipped with a warning.
+- **Ban-screen sounds:** put MP3 files into `frontend/public/ban-audio/` and list their names in `banScreen.audioFiles` in [`frontend/config/public.config.ts`](frontend/config/public.config.ts). With an empty list the ban screen stays silent.
+- **Admin notification sound:** put a file at `frontend/public/sounds/workwork.mp3` (name used in [`frontend/hooks/useSocketBus.ts`](frontend/hooks/useSocketBus.ts)). Without it no sound plays.
 
 The remaining demo sounds and their sources are listed in [`ASSETS.md`](ASSETS.md).
 

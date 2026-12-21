@@ -21,18 +21,13 @@ content.
 
 ## Not included
 
-Film audio (*American Psycho*, *A Clockwork Orange*, *Reservoir Dogs*, *Trainspotting*), the song "Where Is My Mind?" and the demo profile pictures (`backend/demoPfp/`) are no longer part of this repository. How to add your own files: see "Demo media" in the [README](README.md#demo-media-not-included).
+Film audio (*American Psycho*, *A Clockwork Orange*, *Reservoir Dogs*, *Trainspotting*), the song "Where Is My Mind?", the demo profile pictures (`backend/demoPfp/`), the demo profile audio (`backend/demoAudio/`), the ban-screen sounds (`frontend/public/ban-audio/`) and the admin notification sound (`frontend/public/sounds/workwork.mp3`) are no longer part of this repository. How to add your own files: see "Demo media" in the [README](README.md#demo-media-not-included).
 
 ## Music and sound effects
 
 | Path | What it is (by file name) | Rights |
 |---|---|---|
-| `frontend/public/sounds/workwork.mp3`, `backend/demoAudio/workwork.mp3` | "Work work" peon voice line, *Warcraft III* | © Blizzard Entertainment |
-| `backend/demoAudio/rihanna-work-warcraft-3-peon-remix-online-audio-converter.mp3` | fan remix of Rihanna's "Work" with *Warcraft III* voice lines | third party (Rihanna/labels, Blizzard, remix author) |
-| `backend/demoAudio/power.mp3` | audio clip, source not documented | treated as third party |
-| `backend/demoAudio/admin*.mp3`, `m*.mp3`, `m10.wav`, `f*.mp3` | profile audio clips of the demo users, source not documented | treated as third party |
-| `frontend/public/ban-audio/*`, `frontend/media/*` (bing-bong, drachenlord-sirene, john-cena, nani, nokia-kick-ringtone, when-do-me-and-you-have-a-sexy-intercourse, you_were_banned, youre-banned) | meme sounds for the "you were banned" screen | third party, respective creators |
-| `frontend/public/sounds/railgun.mp3`, `frontend/media/snoops_audio-05-weaponry-extraterrestrial-railgun-static-firing-343782.mp3` | railgun sound effect from a free sound library | royalty-free, rights stay with the author |
+| `frontend/public/sounds/railgun.mp3` | railgun sound effect from a free sound library | royalty-free, rights stay with the author |
 
 ## Images
 

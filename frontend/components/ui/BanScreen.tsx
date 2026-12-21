@@ -13,6 +13,7 @@ export default function BanScreen() {
   const { t } = useTranslation()
   useEffect(() => {
     const files = PUBLIC_CONFIG.banScreen.audioFiles
+    if (files.length === 0) return
     const file  = files[Math.floor(Math.random() * files.length)]
     try {
       const audio = new Audio(`/ban-audio/${file}`)

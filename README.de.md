@@ -58,10 +58,13 @@ Demo-Login (Demo-Daten): `owner@demo.example.com` / `Demo1234!`. Stripe- und Mai
 
 ## Demo-Medien (nicht enthalten)
 
-Film-Audio und die Demo-Profilbilder sind nicht Teil dieses Repos. Die App läuft auch ohne sie. Eigene Dateien ablegen:
+Film-Audio, die Demo-Profilbilder und -Audios, die Sounds des Sperr-Bildschirms und der Admin-Benachrichtigungston sind nicht Teil dieses Repos. Die App läuft auch ohne sie. Eigene Dateien ablegen:
 
 - **Hidden-Zone-Audio:** MP3-Dateien nach `frontend/public/sounds/` legen, mit den Dateinamen aus [`frontend/components/HiddenEntryOverlay.tsx`](frontend/components/HiddenEntryOverlay.tsx). Ohne sie bleibt das Overlay stumm.
 - **Demo-Profilbilder:** Bilder nach `backend/demoPfp/` legen, mit den Dateinamen aus `photo_file` in [`backend/src/database/seeds/demo-users.yaml`](backend/src/database/seeds/demo-users.yaml). Der Seed liest sie aus `$DEMO_MEDIA_PATH/demoPfp/` und überspringt fehlende Dateien mit einer Warnung.
+- **Demo-Profil-Audio:** Dateien nach `backend/demoAudio/` legen, mit den Dateinamen aus `audio_file` in derselben YAML. Fehlende Dateien werden mit einer Warnung übersprungen.
+- **Sperr-Bildschirm-Sounds:** MP3-Dateien nach `frontend/public/ban-audio/` legen und ihre Namen in `banScreen.audioFiles` in [`frontend/config/public.config.ts`](frontend/config/public.config.ts) eintragen. Mit leerer Liste bleibt der Sperr-Bildschirm stumm.
+- **Admin-Benachrichtigungston:** Datei unter `frontend/public/sounds/workwork.mp3` ablegen (Name aus [`frontend/hooks/useSocketBus.ts`](frontend/hooks/useSocketBus.ts)). Ohne sie spielt kein Ton.
 
 Die übrigen Demo-Sounds und ihre Quellen stehen in [`ASSETS.md`](ASSETS.md).
 
