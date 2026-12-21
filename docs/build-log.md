@@ -1,5 +1,9 @@
 # Build-Log
 
+## 2026-12-21 — docs(readme): replace Why with own statement
+**Was:** Die Why-Zeile in README.md und README.de.md ist jetzt Saos' eigene Aussage in Ich-Form statt des Entwurfstexts.
+**Nicht gebaut:** Keine weiteren README-Änderungen, Why nicht erweitert.
+
 ## 2026-12-21 — chore(raygun): remove Instagram link from social menu
 **Was:** Der private Instagram-Account soll nicht im öffentlichen Repo stehen. Mail und Telefon bleiben Platzhalter, das Menü verteilt die übrigen drei Icons automatisch (Positionen aus SOCIAL_ITEMS.length).
 **Nicht gebaut:** Icon social-instagram.png und der Instagram-Eintrag der B2B-Seite (per Env-Variable, ohne Wert) bleiben; kein Ersatz-Link.
