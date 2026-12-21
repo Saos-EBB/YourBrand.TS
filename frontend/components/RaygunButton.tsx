@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react'
 
 const SOCIAL_ITEMS = [
-  { href: 'https://www.instagram.com/saos43/',            img: '/images/social-instagram.png', alt: 'Instagram' },
   { href: 'https://wa.me/43xxxxxxxxx?text=FORM WEBSITE', img: '/images/social-whatsapp.png',  alt: 'WhatsApp'  },
   { href: 'mailto:contact@example.com',         img: '/images/social-mail.png',      alt: 'Mail'      },
   { href: 'tel:+43xxxxxxxxx',                            img: '/images/social-phone.png',     alt: 'Telefon'   },
